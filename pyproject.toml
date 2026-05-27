@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flu_abm"
+version = "0.1.0"
+description = "Agent-Based Model of seasonal influenza spread (Mesa 3.x)"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { file = "LICENSE" }
+dependencies = [
+    "mesa>=3.0,<4.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+calibrate = ["scipy>=1.11", "delphi-epidata>=4.1", "epiweeks>=2.3"]
+test = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+include = ["flu_abm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

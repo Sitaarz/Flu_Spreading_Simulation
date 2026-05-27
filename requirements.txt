@@ -1,0 +1,8 @@
+mesa>=3.0,<4.0
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.7
+scipy>=1.11
+pytest>=7.4
+delphi-epidata>=4.1
+epiweeks>=2.3

@@ -1,0 +1,4 @@
+seed,peak_infectious,peak_day,total_infected,attack_rate
+100,22,30,210,0.21
+101,14,4,22,0.022
+102,16,3,27,0.027

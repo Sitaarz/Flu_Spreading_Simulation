@@ -1,0 +1,32 @@
+n_agents,5000
+avg_household_size,2.7
+max_household_size,7
+school_size,300
+workplace_size,25
+n_community_zones,20
+p_child,0.2
+p_adult,0.6
+p_senior,0.2
+latent_period,1.5
+presymp_period,1.0
+infectious_period,4.0
+p_asymptomatic,0.33
+asymptomatic_relative_infectivity,0.5
+beta_household,0.30750000000000005
+beta_school,0.6149999999999999
+beta_workplace,0.30750000000000005
+beta_community,0.051250000000000004
+susceptibility_by_age,"{'CHILD': 1.3, 'ADULT': 1.0, 'SENIOR': 0.9}"
+infectivity_by_age,"{'CHILD': 1.2, 'ADULT': 1.0, 'SENIOR': 1.0}"
+vaccination_enabled,True
+vaccine_efficacy,0.55
+vaccination_coverage,0.3
+isolation_enabled,True
+p_stay_home_if_symptomatic,0.6
+isolation_infectivity_factor,0.25
+school_closure_enabled,True
+school_closure_threshold,0.01
+school_closure_duration,14
+initial_infected,10
+n_days,231
+rng_seed,7

@@ -10,8 +10,7 @@ available.
 
 Example
 -------
-    python scripts/calibrate.py --target data/flu_incidence.csv \\
-        --method grid --n-agents 5000 --days 120
+    python scripts/calibrate.py --target data/flu_delphi_2017_2018.csv --method grid --n-agents 5000 --days 120
 """
 
 from __future__ import annotations
@@ -260,15 +259,15 @@ def main() -> None:
 
     if args.method == "grid":
         grid = {
-            "beta_household": [0.15, 0.25, 0.35],
-            "beta_school": [0.20, 0.40, 0.60],
-            "beta_workplace": [0.10, 0.20, 0.30],
-            "beta_community": [0.02, 0.05, 0.08],
+            "beta_household": [0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45],
+            "beta_school":    [0.20, 0.30, 0.40, 0.50, 0.60, 0.70],
+            "beta_workplace": [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40],
+            "beta_community": [0.02, 0.04, 0.06, 0.08, 0.10, 0.12],
         }
         best_params, best_loss, hist = grid_search(base_params, target_curve, grid)
     else:
         keys = ["beta_household", "beta_school", "beta_workplace", "beta_community"]
-        bounds = [(0.05, 0.6), (0.05, 0.9), (0.02, 0.6), (0.005, 0.15)]
+        bounds = [(0.0001, 0.6), (0.05, 0.9), (0.02, 0.6), (0.005, 0.15)]
         # Clip the starting point to lie strictly inside the bounds so the
         # soft-bound penalty in ``scipy_search`` never fires at iteration 0.
         x0 = [
